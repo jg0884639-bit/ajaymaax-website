@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Instagram, Youtube, Menu, X, Sparkles, MoveUpRight } from 'lucide-react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 import Avatar from './Avatar.jsx';
 
 const links = [
@@ -74,7 +76,7 @@ export default function App() {
 
       <section className="connect-section section-pad" id="connect">
         <div className="section-label reveal"><span>03</span> / STAY CONNECTED</div>
-        <div className="connect-panel reveal"><div><div className="eyebrow"><span className="pulse-dot"/> FOLLOW THE JOURNEY</div><h2>Let’s grow<br/><em>together.</em></h2><p>Motivation and self-improvement, one post at a time.</p></div><div className="social-links"><a href="https://instagram.com/ajaymaax" target="_blank" rel="noreferrer"><Instagram/> Instagram <ArrowUpRight/></a><a href="https://youtube.com/" target="_blank" rel="noreferrer"><Youtube/> YouTube <ArrowUpRight/></a><a href="mailto:imajayupadhyay9@gmail.com"><MoveUpRight/> Email <ArrowUpRight/></a></div></div>
+        <div className="connect-panel reveal"><div><div className="eyebrow"><span className="pulse-dot"/> FOLLOW THE JOURNEY</div><h2>Let’s grow<br/><em>together.</em></h2><p>Motivation and self-improvement, one post at a time.</p></div><div className="social-links"><a href="https://instagram.com/ajaymaax" target="_blank" rel="noreferrer"><Instagram/> Instagram <ArrowUpRight/></a><a href="#connect" aria-label="YouTube channel link to be added"><Youtube/> YouTube <ArrowUpRight/></a><a href="mailto:imajayupadhyay9@gmail.com"><MoveUpRight/> Email <ArrowUpRight/></a></div></div>
       </section>
     </main>
 
