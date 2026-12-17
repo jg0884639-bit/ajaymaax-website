@@ -24,11 +24,11 @@ jobs:
           sudo apt-get install -y blender
       - name: Install Blender Python dependencies
         run: |
-          blender --background --python-expr "import bpy, subprocess; subprocess.check_call([bpy.app.binary_path_python, '-m', 'ensurepip', '--upgrade']); subprocess.check_call([bpy.app.binary_path_python, '-m', 'pip', 'install', '--upgrade', 'numpy'])"
+          python3 -m pip install --break-system-packages --target /tmp/blender-python-deps --python-version 3.13 --only-binary=:all: numpy
       - name: Generate AJAY rigged 3D model and animation clips
         run: |
           mkdir -p public
-          blender --background --python scripts/create_ajay.py
+          PYTHONPATH=/tmp/blender-python-deps blender --background --python scripts/create_ajay.py
           test -s public/ajay-avatar.glb
       - uses: actions/setup-node@v4
         with:
