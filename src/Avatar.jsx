@@ -1,7 +1,8 @@
+import { createPortal } from 'react-dom';
 import './avatar-walker.css';
 
 export default function Avatar() {
-  return (
+  return createPortal((
     <div className="ajay-roamer" aria-label="AJAY cartoon character walking around the page">
       <div className="ajay-facing">
         <svg className="ajay-cartoon" viewBox="0 0 150 190" role="img" aria-hidden="true">
@@ -29,5 +30,5 @@ export default function Avatar() {
         <span className="ajay-name-tag">AJAY <i>●</i></span>
       </div>
     </div>
-  );
+  ), document.body);
 }
