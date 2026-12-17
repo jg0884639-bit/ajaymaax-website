@@ -24,7 +24,7 @@ for s,x,b in [("L",-.48,"Arm.L"),("R",.48,"Arm.R")]:
 for x in [-.08,.08]:orb("Hood string",(x,-.29,1.73),(.018,.018,.22),white,"Spine")
 # Separate named actions, each with a loopable gait.
 for name,amp,end in [("Idle",.025,48),("Walk",.48,24),("Run",.78,16),("Jump",.15,32)]:
- bpy.context.view_layer.objects.active=rig; bpy.ops.object.mode_set(mode='POSE')
+ bpy.context.view_layer.objects.active=rig; rig.animation_data_create(); rig.animation_data.action=None; bpy.ops.object.mode_set(mode='POSE')
  for p in rig.pose.bones:p.rotation_mode='XYZ'
  frames=[1,end//2+1,end] if name!="Jump" else [1,16,32]
  for f in frames:
