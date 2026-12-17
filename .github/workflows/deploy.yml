@@ -22,6 +22,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y blender
+      - name: Install Blender Python dependencies
+        run: |
+          blender --background --python-expr "import bpy, subprocess; subprocess.check_call([bpy.app.binary_path_python, '-m', 'ensurepip', '--upgrade']); subprocess.check_call([bpy.app.binary_path_python, '-m', 'pip', 'install', '--upgrade', 'numpy'])"
       - name: Generate AJAY rigged 3D model and animation clips
         run: |
           mkdir -p public
